@@ -19,7 +19,7 @@
       "last_seen": 0
     },
     {
-      "peer_id": "12D3KooWJRGau8M1rjT7R5e4YYsgdFhsMX35nRDtMwCDjxQkXAHz",
+      "peer_id": "12D3KooWSQc7CcGtvWDPF1yCbBthFnQjprfCVHmfmNDUrSmqQsU1",
       "ip": "65.109.51.37",
       "lat": 60.1719,
       "lon": 24.9347,
@@ -32,22 +32,10 @@
       "self": false,
       "online": true,
       "first_seen": 1790889414,
-      "last_seen": 1795920777
+      "last_seen": 1795924737
     }
   ],
   "events": [
-    {
-      "name": "Logos Circle #1 Ouagadougou",
-      "start": "2026-11-29T02:00:00.000Z",
-      "end": "2026-11-29T04:00:00.000Z",
-      "url": "https://lu.ma/6eah6k09",
-      "lat": 12.3714277,
-      "lon": -1.5196603,
-      "city": "Ouagadougou",
-      "country": "Burkina Faso",
-      "address": "9FCJ+H4G, Ouagadougou",
-      "upcoming": true
-    },
     {
       "name": "Logos Circle Sokoto #4",
       "start": "2026-11-29T12:00:00.000Z",
@@ -119,6 +107,18 @@
       "country": "Nigeria",
       "address": "33 Samuel Effanga Crescent, Osong Ama Estate Rd, Uyo",
       "upcoming": true
+    },
+    {
+      "name": "Logos Circle #1 Ouagadougou",
+      "start": "2026-11-29T02:00:00.000Z",
+      "end": "2026-11-29T04:00:00.000Z",
+      "url": "https://lu.ma/6eah6k09",
+      "lat": 12.3714277,
+      "lon": -1.5196603,
+      "city": "Ouagadougou",
+      "country": "Burkina Faso",
+      "address": "9FCJ+H4G, Ouagadougou",
+      "upcoming": false
     },
     {
       "name": "Logos Circle Keffi #4",
@@ -1463,22 +1463,26 @@
       "country": "Nigeria",
       "address": "83QW+5FG, Abakaliki",
       "upcoming": false
-    },
-    {
-      "name": "Logos Circle: Delhi",
-      "start": "2026-07-11T11:00:00.000Z",
-      "end": "2026-07-11T13:00:00.000Z",
-      "url": "https://lu.ma/trvjpn22",
-      "lat": 28.702409500372987,
-      "lon": 77.10386725631696,
-      "city": "Delhi Division",
-      "country": "India",
-      "address": "",
-      "upcoming": false
     }
   ],
   "youtube": {},
   "github": [
+    {
+      "repo": "logos-chat-ui",
+      "type": "Create",
+      "cls": "type-create",
+      "title": "new branch \"chore/bump-chat-module\"",
+      "url": "https://github.com/logos-co/logos-chat-ui",
+      "timestamp": "2026-11-27T00:30:14Z"
+    },
+    {
+      "repo": "logos-delivery-demo",
+      "type": "Create",
+      "cls": "type-create",
+      "title": "new branch \"chore/remove-messaging-beta-tag\"",
+      "url": "https://github.com/logos-co/logos-delivery-demo",
+      "timestamp": "2026-11-27T00:29:30Z"
+    },
     {
       "repo": "logos-chat-module",
       "type": "Create",
@@ -1606,38 +1610,6 @@
       "title": "new branch \"sync/api-reference\"",
       "url": "https://github.com/logos-co/logos-docs",
       "timestamp": "2026-11-27T05:26:43Z"
-    },
-    {
-      "repo": "logos-app-manager-ui",
-      "type": "Create",
-      "cls": "type-create",
-      "title": "new branch \"master\"",
-      "url": "https://github.com/logos-co/logos-app-manager-ui",
-      "timestamp": "2026-11-26T21:06:15Z"
-    },
-    {
-      "repo": "logos-modules-dev",
-      "type": "Release",
-      "cls": "type-release",
-      "title": "delivery_module v0.4.0-rc.3",
-      "url": "https://github.com/logos-co/logos-modules-dev/releases/tag/delivery_module-v0.4.0-rc.3",
-      "timestamp": "2026-11-28T20:19:13Z"
-    },
-    {
-      "repo": "logos-zebra-nix",
-      "type": "Create",
-      "cls": "type-create",
-      "title": "new branch \"chore/lightwalletd-0.6.3\"",
-      "url": "https://github.com/logos-co/logos-zebra-nix",
-      "timestamp": "2026-11-26T20:42:41Z"
-    },
-    {
-      "repo": "logos-verified-proxy-module",
-      "type": "Create",
-      "cls": "type-create",
-      "title": "new branch \"deps/nimbus-ea0c7e6\"",
-      "url": "https://github.com/logos-co/logos-verified-proxy-module",
-      "timestamp": "2026-11-26T20:40:19Z"
     }
   ],
   "discourse": [
@@ -3045,6 +3017,6 @@
   "heard_count": 0,
   "heard_nodes": [],
   "peer_data_source": "crawler",
-  "peer_snapshot": "2026-11-29T03:00:13Z",
-  "updated": 1795921213
+  "peer_snapshot": "2026-11-29T04:00:13Z",
+  "updated": 1795924813
 }
