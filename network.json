@@ -1,10 +1,10 @@
 {
   "chain": {
-    "lib": "10fb8320ecf990b42834ff257007bace12f2081efdb748b9ef097768e9290c19",
-    "lib_slot": 5133716,
-    "tip": "c55c71e65dfdeef8e848cbce0f1c91c95cde21cb286832aaaf91c345a1ec433c",
-    "slot": 5167757,
-    "height": 146882,
+    "lib": "ac15bf3d7e91f283cfc1cc36bd06f3e38a141a0aed51e9478d684c5410a3d6af",
+    "lib_slot": 5136972,
+    "tip": "b63f5bad271d7813f496b7429beb83f2234fb7dc22e1b65f61fb419ee5250379",
+    "slot": 5171397,
+    "height": 146978,
     "state": "Online",
     "mode": "Online"
   },
@@ -74,6 +74,7 @@
       "12D3KooWDRJhnzhy9TkHtLadX11p5iwCerv6aEorXzLbspvJaQwn",
       "12D3KooWQ4TTsfyn5hCbxR6yvtU8daG9KTFUtVbaFZnEThXGYudQ",
       "12D3KooWBX6tKgRTgwQFUpM51ARzo2QMJpKBunaSJUaeTiQgnV4a",
+      "12D3KooWFv6CAHgWpqBA32a2LGnvPMDn9641CUyGXrHaS8njHGXb",
       "12D3KooWRwJk3AjcRr8NgyJ9hCvv934Am89ghFkKPFfhCWKus7hG",
       "12D3KooWKhzj6t8fkfAEwUrWVBRLmoF2KcjZEi5y8PS8oFrc5QWq",
       "12D3KooWKSppwV3zVpKQeJ69AUfE8qMefrFNhPWnZk9tDnkkYocr",
@@ -193,8 +194,8 @@
       "12D3KooWHafhsbBQLQJSmUTf9TDS9nTAAqHfhGJC45qRzwevC7th",
       "12D3KooWMh6Rvuqv6cRMn1kTkU2rmGte5FVWT39YzCwCTuYMbDtt"
     ],
-    "n_peers": 174,
-    "n_connections": 183,
+    "n_peers": 175,
+    "n_connections": 184,
     "n_pending_connections": 0,
     "discovered_peers": [
       "12D3KooWPQrvuyDRJHAmp4W5HDg86APi7SyN6JA6xvij1D7AYuax",
@@ -293,7 +294,7 @@
       "last_seen": 0
     },
     {
-      "peer_id": "12D3KooWSQc7CcGtvWDPF1yCbBthFnQjprfCVHmfmNDUrSmqQsU1",
+      "peer_id": "12D3KooWQXJavMDTRscjauFSgVAB1VLB6Rzpy2uY5SU9Tk7927tb",
       "ip": "65.109.51.37",
       "lat": 60.1719,
       "lon": 24.9347,
@@ -306,7 +307,7 @@
       "self": false,
       "online": true,
       "first_seen": 1790889414,
-      "last_seen": 1796724015
+      "last_seen": 1796727615
     }
   ],
   "events": [
@@ -1766,6 +1767,38 @@
   "youtube": {},
   "github": [
     {
+      "repo": "logos-basecamp",
+      "type": "Comment",
+      "cls": "type-create",
+      "title": "fix(ci): use credentials for publishing to github",
+      "url": "https://github.com/logos-co/logos-basecamp/pull/629#issuecomment-7514524993",
+      "timestamp": "2026-12-08T10:48:50Z"
+    },
+    {
+      "repo": "logos-membership-allocation-module",
+      "type": "Comment",
+      "cls": "type-create",
+      "title": "A sequencer rejection during registration is answered as a final refusal, so a new user is sent to \"fund your payer\"",
+      "url": "https://github.com/logos-co/logos-membership-allocation-module/issues/3#issuecomment-7514431880",
+      "timestamp": "2026-12-08T10:45:06Z"
+    },
+    {
+      "repo": "logos-basecamp",
+      "type": "Comment",
+      "cls": "type-create",
+      "title": "Install confirmation dialog doesn't scroll: Install anyway is below the edge of a 900 px window",
+      "url": "https://github.com/logos-co/logos-basecamp/issues/619#issuecomment-7514152629",
+      "timestamp": "2026-12-08T10:33:34Z"
+    },
+    {
+      "repo": "logos-libp2p-module",
+      "type": "Comment",
+      "cls": "type-create",
+      "title": "A service with one advertiser is rarely found from another host (2.0.0, logos.test)",
+      "url": "https://github.com/logos-co/logos-libp2p-module/issues/136#issuecomment-7513552647",
+      "timestamp": "2026-12-08T10:09:44Z"
+    },
+    {
       "repo": "logos-eth-wallet-ui",
       "type": "Create",
       "cls": "type-create",
@@ -1852,54 +1885,6 @@
       "title": "A link that adds a repository and installs one or more apps, with one confirmation",
       "url": "https://github.com/logos-co/logos-basecamp/issues/626#issuecomment-7510106511",
       "timestamp": "2026-12-08T07:52:06Z"
-    },
-    {
-      "repo": "logos-basecamp",
-      "type": "Comment",
-      "cls": "type-create",
-      "title": "Test/MCP lifecycle L7: unresolvable dependency is surfaced",
-      "url": "https://github.com/logos-co/logos-basecamp/pull/555#issuecomment-7508724962",
-      "timestamp": "2026-12-08T06:49:36Z"
-    },
-    {
-      "repo": "logos-lips",
-      "type": "Create",
-      "cls": "type-create",
-      "title": "new branch \"Bedrock-RFC-Sync-Wire-Encoding\"",
-      "url": "https://github.com/logos-co/logos-lips",
-      "timestamp": "2026-12-07T11:52:02Z"
-    },
-    {
-      "repo": "lez-faucet",
-      "type": "Comment",
-      "cls": "type-create",
-      "title": "v0.3 testnet upgraded: the circuit ImageID no longer matches this build",
-      "url": "https://github.com/logos-co/lez-faucet/issues/26#issuecomment-7508471776",
-      "timestamp": "2026-12-08T06:38:55Z"
-    },
-    {
-      "repo": "logos-evm-tx-kit",
-      "type": "Create",
-      "cls": "type-create",
-      "title": "new branch \"screenshots/review-dialog-busy-and-phone\"",
-      "url": "https://github.com/logos-co/logos-evm-tx-kit",
-      "timestamp": "2026-12-07T11:41:35Z"
-    },
-    {
-      "repo": "logos-web",
-      "type": "Comment",
-      "cls": "type-create",
-      "title": "Daily E2E tests are failing",
-      "url": "https://github.com/logos-co/logos-web/issues/295#issuecomment-7507544701",
-      "timestamp": "2026-12-08T05:53:52Z"
-    },
-    {
-      "repo": "logos-app-manager-ui",
-      "type": "Comment",
-      "cls": "type-create",
-      "title": "fix: wait 130 s for the catalog, which can fetch an index over Logos Storage",
-      "url": "https://github.com/logos-co/logos-app-manager-ui/pull/11#issuecomment-7507401126",
-      "timestamp": "2026-12-08T05:46:23Z"
     }
   ],
   "discourse": [
@@ -2118,8 +2103,8 @@
     "recipients": 0,
     "total_distributed": 0,
     "faucet_remainder": null,
-    "unique_leaders": 120679,
-    "total_leader_blocks": 509906,
+    "unique_leaders": 120775,
+    "total_leader_blocks": 510418,
     "top_leaders": [
       {
         "pk": "44889b706fff3c48",
@@ -2176,13 +2161,13 @@
   "recent_blocks": {
     "window": {
       "blocks": 512,
-      "slot_min": 5150171,
-      "slot_max": 5167757,
-      "slot_span": 17587,
-      "transactions": 5176,
-      "operations": 10790,
-      "empty_blocks": 22,
-      "missed_or_unseen_slots": 17075
+      "slot_min": 5153292,
+      "slot_max": 5171397,
+      "slot_span": 18106,
+      "transactions": 5183,
+      "operations": 10787,
+      "empty_blocks": 24,
+      "missed_or_unseen_slots": 17594
     },
     "leader_diversity": {
       "unique_leaders": 512,
@@ -2190,216 +2175,216 @@
     },
     "top_leaders": [
       {
-        "leader_key": "ba34aad80da75b8e",
+        "leader_key": "5368cdca6cd5262a",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "ec78796e56bcfe46",
+        "leader_key": "b10c447fcb40ad29",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "45bfcdff0f25e59a",
+        "leader_key": "e917beb0c2e6b363",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "bb54a1b70ecfb950",
+        "leader_key": "3750151b53c4144a",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "56feccd79b57d7bf",
+        "leader_key": "02141032bc621151",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "4940aa07a0252169",
+        "leader_key": "1f2b0d8f092db728",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "27e5a8eb38bfde15",
+        "leader_key": "8ec6ba4e9830a4c0",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "cfc466d7f3936dd0",
+        "leader_key": "e5bd25c299890519",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "3f7830909d7608e2",
+        "leader_key": "172d2fd9c53f6d54",
         "blocks": 1,
         "pct": 0.2
       },
       {
-        "leader_key": "f685fc0ce07c63e6",
+        "leader_key": "a5014b73250d407d",
         "blocks": 1,
         "pct": 0.2
       }
     ],
     "recent": [
       {
-        "slot": 5167193,
-        "leader_key": "f67b56ecc587fe49",
-        "transactions": 0,
-        "operations": 0,
-        "root": "",
-        "hash": "7c93588cf8b1c165"
-      },
-      {
-        "slot": 5167195,
-        "leader_key": "e4bc450869dbadf0",
-        "transactions": 0,
-        "operations": 0,
-        "root": "",
-        "hash": "9c41fbce4bd7e507"
-      },
-      {
-        "slot": 5167214,
-        "leader_key": "ada213e522433ca5",
-        "transactions": 7,
-        "operations": 15,
-        "root": "",
-        "hash": "12824d18f46bacae"
-      },
-      {
-        "slot": 5167225,
-        "leader_key": "bb6c1c1425861d9f",
-        "transactions": 2,
-        "operations": 4,
-        "root": "",
-        "hash": "ba46cbcae205e41a"
-      },
-      {
-        "slot": 5167317,
-        "leader_key": "f9b3eda4b23a8c14",
-        "transactions": 27,
-        "operations": 58,
-        "root": "",
-        "hash": "6b55fda150f2fe35"
-      },
-      {
-        "slot": 5167335,
-        "leader_key": "4fa035c633b3b528",
-        "transactions": 9,
-        "operations": 19,
-        "root": "",
-        "hash": "1066d4914ca0d0a9"
-      },
-      {
-        "slot": 5167375,
-        "leader_key": "61b454c1b5122e53",
-        "transactions": 13,
-        "operations": 28,
-        "root": "",
-        "hash": "873a5e21d829a970"
-      },
-      {
-        "slot": 5167408,
-        "leader_key": "02e04f550ae4356d",
-        "transactions": 13,
-        "operations": 26,
-        "root": "",
-        "hash": "19c2f0884c2e832b"
-      },
-      {
-        "slot": 5167413,
-        "leader_key": "071dde415c11f29b",
-        "transactions": 1,
-        "operations": 2,
-        "root": "",
-        "hash": "41aebe637835e3dc"
-      },
-      {
-        "slot": 5167424,
-        "leader_key": "6b28ec8f52b659b8",
-        "transactions": 6,
-        "operations": 12,
-        "root": "",
-        "hash": "b95a38a4df2217ca"
-      },
-      {
-        "slot": 5167431,
-        "leader_key": "f685fc0ce07c63e6",
-        "transactions": 2,
-        "operations": 4,
-        "root": "",
-        "hash": "86587377f8aa8257"
-      },
-      {
-        "slot": 5167444,
-        "leader_key": "3f7830909d7608e2",
-        "transactions": 6,
-        "operations": 13,
-        "root": "",
-        "hash": "bf7463c611c60282"
-      },
-      {
-        "slot": 5167488,
-        "leader_key": "cfc466d7f3936dd0",
-        "transactions": 17,
-        "operations": 38,
-        "root": "",
-        "hash": "42a358c133aa56ac"
-      },
-      {
-        "slot": 5167568,
-        "leader_key": "27e5a8eb38bfde15",
-        "transactions": 22,
-        "operations": 49,
-        "root": "",
-        "hash": "f095826cb7fe0b29"
-      },
-      {
-        "slot": 5167597,
-        "leader_key": "4940aa07a0252169",
-        "transactions": 11,
-        "operations": 24,
-        "root": "",
-        "hash": "47aa846c0eebbf15"
-      },
-      {
-        "slot": 5167638,
-        "leader_key": "56feccd79b57d7bf",
-        "transactions": 12,
-        "operations": 28,
-        "root": "",
-        "hash": "46830e1bda2427c7"
-      },
-      {
-        "slot": 5167688,
-        "leader_key": "bb54a1b70ecfb950",
-        "transactions": 22,
-        "operations": 44,
-        "root": "",
-        "hash": "c08f07f7b19c3fe7"
-      },
-      {
-        "slot": 5167708,
-        "leader_key": "45bfcdff0f25e59a",
-        "transactions": 11,
-        "operations": 26,
-        "root": "",
-        "hash": "206d62fc5efae91c"
-      },
-      {
-        "slot": 5167735,
-        "leader_key": "ec78796e56bcfe46",
+        "slot": 5170865,
+        "leader_key": "ba0e8319c29b1898",
         "transactions": 8,
-        "operations": 17,
+        "operations": 16,
         "root": "",
-        "hash": "e79028f68ee3e3b8"
+        "hash": "3d5b57549b73dec5"
       },
       {
-        "slot": 5167757,
-        "leader_key": "ba34aad80da75b8e",
+        "slot": 5170906,
+        "leader_key": "91d346c9840b1c17",
+        "transactions": 11,
+        "operations": 23,
+        "root": "",
+        "hash": "14d9161e79e164f2"
+      },
+      {
+        "slot": 5170956,
+        "leader_key": "89a6f92b1313ab0a",
+        "transactions": 19,
+        "operations": 40,
+        "root": "",
+        "hash": "808f63e9584d3974"
+      },
+      {
+        "slot": 5170974,
+        "leader_key": "b79be424aac8de8c",
         "transactions": 7,
         "operations": 14,
         "root": "",
-        "hash": "c55c71e65dfdeef8"
+        "hash": "6ed3cee6a2576588"
+      },
+      {
+        "slot": 5171029,
+        "leader_key": "47d65e69530deb61",
+        "transactions": 11,
+        "operations": 22,
+        "root": "",
+        "hash": "ac544cb3b5ee06b5"
+      },
+      {
+        "slot": 5171078,
+        "leader_key": "d154b231b1dc5c95",
+        "transactions": 8,
+        "operations": 16,
+        "root": "",
+        "hash": "ab9534600a6892c1"
+      },
+      {
+        "slot": 5171089,
+        "leader_key": "2c5339df10b28fe7",
+        "transactions": 4,
+        "operations": 8,
+        "root": "",
+        "hash": "4d889b1b5273a9c0"
+      },
+      {
+        "slot": 5171206,
+        "leader_key": "b8c64822687deb55",
+        "transactions": 28,
+        "operations": 58,
+        "root": "",
+        "hash": "6bdcb8979126eab4"
+      },
+      {
+        "slot": 5171226,
+        "leader_key": "dabc93226bfcd4ff",
+        "transactions": 4,
+        "operations": 9,
+        "root": "",
+        "hash": "2a88e5d95f45b8c4"
+      },
+      {
+        "slot": 5171242,
+        "leader_key": "f210d1163337d5bc",
+        "transactions": 0,
+        "operations": 0,
+        "root": "",
+        "hash": "d434f5362a299040"
+      },
+      {
+        "slot": 5171273,
+        "leader_key": "a5014b73250d407d",
+        "transactions": 8,
+        "operations": 16,
+        "root": "",
+        "hash": "1285e21d63e6a4a7"
+      },
+      {
+        "slot": 5171284,
+        "leader_key": "172d2fd9c53f6d54",
+        "transactions": 3,
+        "operations": 7,
+        "root": "",
+        "hash": "5cb8f77642e7a1dd"
+      },
+      {
+        "slot": 5171298,
+        "leader_key": "e5bd25c299890519",
+        "transactions": 3,
+        "operations": 6,
+        "root": "",
+        "hash": "8742a798551774a2"
+      },
+      {
+        "slot": 5171314,
+        "leader_key": "8ec6ba4e9830a4c0",
+        "transactions": 11,
+        "operations": 24,
+        "root": "",
+        "hash": "d010d3350c025658"
+      },
+      {
+        "slot": 5171324,
+        "leader_key": "1f2b0d8f092db728",
+        "transactions": 5,
+        "operations": 10,
+        "root": "",
+        "hash": "aa809e7abd42ca1f"
+      },
+      {
+        "slot": 5171329,
+        "leader_key": "02141032bc621151",
+        "transactions": 1,
+        "operations": 2,
+        "root": "",
+        "hash": "5f1d781d12359317"
+      },
+      {
+        "slot": 5171338,
+        "leader_key": "3750151b53c4144a",
+        "transactions": 3,
+        "operations": 7,
+        "root": "",
+        "hash": "b525bbed3f8304ce"
+      },
+      {
+        "slot": 5171379,
+        "leader_key": "e917beb0c2e6b363",
+        "transactions": 8,
+        "operations": 18,
+        "root": "",
+        "hash": "ca805e040c73b239"
+      },
+      {
+        "slot": 5171380,
+        "leader_key": "b10c447fcb40ad29",
+        "transactions": 1,
+        "operations": 2,
+        "root": "",
+        "hash": "adf516e8a9291144"
+      },
+      {
+        "slot": 5171397,
+        "leader_key": "5368cdca6cd5262a",
+        "transactions": 5,
+        "operations": 10,
+        "root": "",
+        "hash": "b63f5bad271d7813"
       }
     ]
   },
@@ -3558,7 +3543,7 @@
       "country": ""
     }
   ],
-  "genesis_ts": 1791556266,
+  "genesis_ts": 1791556225,
   "disk": {
     "total_gb": 1967.8,
     "used_gb": 795.7,
@@ -3568,6 +3553,6 @@
   "heard_count": 0,
   "heard_nodes": [],
   "peer_data_source": "crawler",
-  "peer_snapshot": "2026-12-08T10:00:23Z",
-  "updated": 1796724023
+  "peer_snapshot": "2026-12-08T11:00:22Z",
+  "updated": 1796727622
 }
