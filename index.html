@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logos Live (archived)</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:title" content="Logos Live">
+<meta property="og:description" content="Archived project. A static copy of the last Logos Live data, from 27 December 2026.">
+<meta property="og:image" content="https://logos.live/social.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://logos.live">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://logos.live/social.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #12151b;
+  --panel: #181c24;
+  --panel-2: #1f2530;
+  --panel-3: #252d38;
+  --line: rgba(226, 232, 218, 0.11);
+  --line-strong: rgba(226, 232, 218, 0.18);
+  --text: #eff2ea;
+  --muted: #9aa197;
+  --faint: #687066;
+  --green: #8fa979;
+  --green-2: #b7cf9e;
+  --blue: #6ea4bf;
+  --gold: #d0ad62;
+  --red: #c97d7d;
+  --purple: #b28bd2;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* structural */
+  --bg-deep:       #0d1016;
+  --bg-mid:        #101319;
+  --bg-raised:     #151a22;
+  --bg-overlay:    rgba(18, 21, 27, 0.96);
+  --subtle:        rgba(239, 242, 234, 0.06);
+  --subtle-hover:  rgba(239, 242, 234, 0.09);
+  --node-border-c: rgba(239, 242, 234, 0.80);
+  --node-offline-c:#586070;
+  --bubble-bg:     rgba(31, 37, 48, 0.95);
+  --bubble-border: rgba(143, 169, 121, 0.38);
+  /* semantic alpha */
+  --green-a1:      rgba(143, 169, 121, 0.13);
+  --green-a2:      rgba(143, 169, 121, 0.35);
+  --red-a1:        rgba(201, 125, 125, 0.12);
+  --red-a2:        rgba(201, 125, 125, 0.35);
+  --blue-a1:       rgba(110, 164, 191, 0.12);
+  --blue-a2:       rgba(110, 164, 191, 0.15);
+  --gold-a1:       rgba(208, 173, 98, 0.11);
+  --gold-a2:       rgba(208, 173, 98, 0.34);
+  --pill-hosting-text:     #b8deef;
+  --pill-residential-text: #c7e4ad;
+  --pill-unknown-text:     #f0cf83;
+  --code-bg:       #0d1016;
+  --code-text:     #dbe6d1;
+  --map-bg:        #0d1017;
+  --node-online:   #8fa979;
+  --node-border:   #6e8a60;
+  --node-offline:  #525866;
+  --node-offline-b:#626878;
+  --node-self-bg:  #eff2ea;
+  --node-self-b:   #8fa979;
+  --event-color:   #48749e;
+  --event-border:  #5a87b5;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:         #f4f2ed;
+  --panel:      #e8e5de;
+  --panel-2:    #dedad2;
+  --panel-3:    #d4d0c8;
+  --line:       rgba(28,32,40,0.10);
+  --line-strong:rgba(28,32,40,0.20);
+  --text:       #1c2028;
+  --muted:      rgba(28,32,40,0.60);
+  --faint:      rgba(28,32,40,0.38);
+  --green:      #778868;
+  --green-2:    #4e5e3e;
+  --blue:       #2d5a80;
+  --gold:       #8a6e20;
+  --red:        #a04040;
+  --purple:     #6e4a9a;
+  --shadow:     0 4px 24px rgba(0,0,0,0.10);
+  --bg-deep:       #dedad2;
+  --bg-mid:        #e4e1da;
+  --bg-raised:     #eae7e0;
+  --bg-overlay:    rgba(244, 242, 237, 0.96);
+  --subtle:        rgba(28, 32, 40, 0.06);
+  --subtle-hover:  rgba(28, 32, 40, 0.09);
+  --node-border-c: rgba(28, 32, 40, 0.70);
+  --node-offline-c:#9aa09a;
+  --bubble-bg:     rgba(244, 242, 237, 0.97);
+  --bubble-border: rgba(100, 130, 80, 0.45);
+  --green-a1:      rgba(100, 130, 80, 0.12);
+  --green-a2:      rgba(100, 130, 80, 0.35);
+  --red-a1:        rgba(160, 64, 64, 0.10);
+  --red-a2:        rgba(160, 64, 64, 0.30);
+  --blue-a1:       rgba(45, 90, 128, 0.10);
+  --blue-a2:       rgba(45, 90, 128, 0.18);
+  --gold-a1:       rgba(138, 110, 32, 0.10);
+  --gold-a2:       rgba(138, 110, 32, 0.30);
+  --pill-hosting-text:     #2d5a80;
+  --pill-residential-text: #4e5e3e;
+  --pill-unknown-text:     #7a5e10;
+  --code-bg:       #dedad2;
+  --code-text:     #1c2028;
+  --map-bg:        #d8dbd0;
+  --node-online:   #778868;
+  --node-border:   #5e6e52;
+  --node-offline:  #a0a49c;
+  --node-offline-b:#84887e;
+  --node-self-bg:  #1c2028;
+  --node-self-b:   #3a3e46;
+  --event-color:   #2d5a80;
+  --event-border:  #48749e;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+.app {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+
+.archived {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 12px 20px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.archived strong { font-size: 15px; }
+.archived a { color: inherit; text-decoration: underline; }
+.leaflet-tile-pane { filter: grayscale(1) opacity(.75); }
+:root:not([data-theme="light"]) .leaflet-tile-pane { filter: grayscale(1) invert(1) opacity(.6); }
+
+.topbar {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.brand-mark {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.brand-mark svg {
+  width: 29px;
+  height: 29px;
+}
+
+.brand-title {
+  display: grid;
+  gap: 2px;
+}
+
+.brand-title h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.brand-title span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(88px, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  min-width: 0;
+  padding: 0 10px;
+  border-left: 1px solid var(--line);
+}
+
+.metric-label {
+  display: block;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.metric-value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--green-a2);
+  background: var(--green-a1);
+  color: var(--green-2);
+  font-size: 12px;
+}
+
+.mode-pill.offline {
+  border-color: var(--red-a2);
+  background: var(--red-a1);
+  color: var(--red);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.updated {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--panel-3);
+}
+
+.layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+}
+
+.sidebar {
+  min-height: 0;
+  padding: 16px 12px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav button:hover {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.nav button.active {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--line-strong);
+}
+
+.nav-kicker {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 0 11px;
+  margin-bottom: 2px;
+}
+
+.source-box {
+  margin-top: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+}
+
+.source-title {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.source-value {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.content {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px;
+}
+
+.view {
+  display: none;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+.view.active {
+  display: block;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.overview-grid {
+  grid-template-columns: minmax(520px, 1.5fr) minmax(360px, 0.9fr);
+  align-items: stretch;
+}
+.overview-grid > .panel {
+  display: flex;
+  flex-direction: column;
+}
+.overview-grid > .panel .map-shell {
+  flex: 1;
+}
+.overview-grid > .panel #map {
+  height: 100%;
+  min-height: 430px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel-head {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.panel-sub {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.panel-link {
+  margin-left: auto;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.panel-link:hover { color: var(--text); }
+
+.panel-body {
+  padding: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+}
+
+.kpi-label {
+  display: block;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  display: block;
+  font-family: var(--mono);
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.kpi-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.info-icon {
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+  margin-left: 2px;
+  text-decoration: none;
+  opacity: 0.6;
+  position: relative;
+  white-space: nowrap;
+}
+.info-icon:hover { opacity: 1; color: var(--text); }
+.info-icon[data-tip]:hover::before {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 6px;
+  white-space: normal;
+  min-width: 200px;
+  max-width: 260px;
+  z-index: 999;
+  pointer-events: none;
+  font-weight: 400;
+  text-transform: none;
+}
+.topbar .info-icon[data-tip]:hover::before {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+
+.map-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 8px 8px;
+}
+
+#map {
+  height: min(62vh, 680px);
+  min-height: 430px;
+  background: var(--bg-raised);
+  border-radius: 0 0 8px 8px;
+}
+
+.leaflet-container {
+  background: #151a22;
+  font-family: var(--sans);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  min-width: 300px;
+  box-shadow: var(--shadow);
+}
+.leaflet-popup-content { margin: 14px 16px; width: auto !important; }
+
+.leaflet-popup-tip { background: var(--panel-2); }
+
+.marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--node-border);
+  background: var(--node-online);
+  position: relative;
+}
+.marker::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--node-online) 25%, transparent);
+  animation: nodePulse 2.5s ease-out infinite;
+}
+@keyframes nodePulse {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  70%  { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.marker.offline { background: var(--node-offline); border-color: var(--node-offline-b); box-shadow: none; opacity: 0.7; }
+.marker.offline::after { display: none; }
+.marker.hosting, .marker.residential, .marker.unknown { background: var(--node-online); border-color: var(--node-border); }
+.marker.self { background: var(--node-online); border-color: var(--node-border); }
+
+.event-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+}
+.event-marker.upcoming {
+  background: var(--event-color);
+  border: 2px solid var(--event-border);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--event-color) 60%, transparent);
+}
+.event-marker.upcoming::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--event-color) 20%, transparent);
+  animation: nodePulse 2s ease-out infinite;
+}
+.event-marker.past {
+  background: color-mix(in srgb, var(--event-border) 25%, transparent);
+  border: 2px solid color-mix(in srgb, var(--event-border) 50%, transparent);
+}
+
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.map-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.map-toggle input {
+  accent-color: var(--green);
+}
+
+.map-toggle:last-child input {
+  accent-color: var(--blue);
+}
+
+.popup-status {
+  color: var(--green-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.popup-status.offline {
+  color: var(--red);
+}
+
+.copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 2px 3px;
+  border-radius: 3px;
+  line-height: 1;
+  opacity: 0.65;
+  transition: opacity 0.15s, color 0.15s;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.copy-btn:hover { opacity: 1; color: var(--text); }
+.copy-btn.copied { color: var(--green); opacity: 1; }
+
+.popup-peer-id {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.popup-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  align-items: baseline;
+}
+
+.popup-key {
+  color: var(--muted);
+}
+
+.popup-val {
+  color: var(--text);
+  text-align: left;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.map-bubble {
+  position: absolute;
+  z-index: 600;
+  max-width: 260px;
+  padding: 8px 12px;
+  border: 1px solid var(--bubble-border);
+  background: var(--bubble-bg);
+  color: var(--text);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  transform: translateY(-100%);
+  pointer-events: auto;
+}
+
+.map-bubble-sender {
+  color: var(--green-2);
+  font-weight: 700;
+}
+
+.bubble-tail { display:block; position:absolute; bottom:-8px; left:10px; width:14px; height:8px; }
+.map-bubble a { color: inherit; text-decoration: none; display: block; }
+.map-bubble a:hover { opacity: 0.8; }
+
+.bubble-close {
+  position: absolute;
+  top: 4px; right: 5px;
+  background: none; border: none;
+  color: var(--text-muted);
+  font-size: 14px; line-height: 1;
+  cursor: pointer; padding: 0 2px;
+}
+.bubble-close:hover { color: var(--text); }
+
+.feed-list {
+  display: grid;
+  gap: 0;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feed-item:last-child { border-bottom: 0; }
+
+.feed-item a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.feed-item a:hover { color: var(--green-2); }
+
+.feed-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--faint);
+}
+
+.feed-type {
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  background: var(--line);
+  color: var(--text);
+}
+
+.feed-type.type-push, .feed-type.type-create { color: var(--green-2); background: var(--green-a1); }
+.feed-type.type-pullrequest { color: var(--blue); background: var(--blue-a1); }
+.feed-type.type-issues { color: var(--gold); background: var(--gold-a1); }
+.feed-type.stake-top { color: var(--green-2); background: var(--green-a1); }
+.feed-type.stake-mid { color: var(--gold); background: var(--gold-a1); }
+.feed-type.type-release { color: var(--purple); background: rgba(178,139,210,0.18); }
+
+.messages-list {
+  display: grid;
+  gap: 0;
+  max-height: 340px;
+  overflow: auto;
+}
+
+.zone-msg {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.zone-msg:last-child {
+  border-bottom: 0;
+}
+
+.zone-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.zone-sender {
+  color: var(--green-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.zone-time {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-left: auto;
+}
+
+.zone-text {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.zone-tag {
+  display: inline-flex;
+  margin-left: 6px;
+  color: var(--green-2);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.bar-list {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 2fr) 56px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--subtle-hover);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.bar-fill.blue { background: var(--blue); }
+.bar-fill.gold { background: var(--gold); }
+.bar-fill.purple { background: var(--purple); }
+
+.bar-value {
+  color: var(--muted);
+  font-family: var(--mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table-tools {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: var(--bg-mid);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 880px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-2);
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+td {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+tr:hover td {
+  background: var(--subtle);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  background: var(--panel-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pill.hosting { color: var(--pill-hosting-text); border-color: var(--blue-a2); background: var(--blue-a1); }
+.pill.residential { color: var(--pill-residential-text); border-color: var(--green-a2); background: var(--green-a1); }
+.pill.unknown { color: var(--pill-unknown-text); border-color: var(--gold-a2); background: var(--gold-a1); }
+.pill.offline { color: var(--red); border-color: rgba(201, 125, 125, 0.34); background: rgba(201, 125, 125, 0.1); }
+.pill.passed { color: var(--pill-residential-text); border-color: var(--green-a2); background: var(--green-a1); }
+.pill.warning { color: var(--pill-unknown-text); border-color: var(--gold-a2); background: var(--gold-a1); }
+.pill.failed { color: var(--red); border-color: rgba(201, 125, 125, 0.34); background: rgba(201, 125, 125, 0.1); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.code-block {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+  border-radius: 8px;
+  color: var(--code-text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) minmax(0, 1.15fr);
+  gap: 14px;
+}
+
+.setup-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.setup-list {
+  display: grid;
+  gap: 10px;
+}
+
+.setup-item {
+  display: grid;
+  gap: 5px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setup-item:last-child {
+  border-bottom: 0;
+}
+
+.setup-item strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.setup-item span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.stage-list {
+  display: grid;
+  gap: 8px;
+}
+
+.stage-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--subtle);
+}
+
+.stage-status {
+  align-self: start;
+  justify-self: start;
+  min-width: 76px;
+  text-align: center;
+}
+
+.stage-row strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.stage-row p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.chart {
+  width: 100%;
+  min-height: 260px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.axis-label {
+  fill: var(--faint);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.chart-note {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.warning-banner {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--gold-a2);
+  background: var(--gold-a1);
+  color: var(--gold);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.uptime-wrap {
+  overflow: auto;
+  max-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.uptime-row {
+  display: grid;
+  grid-template-columns: 190px 1fr 58px;
+  align-items: center;
+  min-width: 920px;
+  border-bottom: 1px solid var(--line);
+}
+
+.uptime-row:last-child {
+  border-bottom: 0;
+}
+
+.uptime-peer {
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uptime-cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 4px;
+  gap: 1px;
+  align-items: center;
+  min-height: 26px;
+}
+
+.uptime-cell {
+  height: 18px;
+  background: var(--subtle);
+  border-radius: 1px;
+}
+
+.uptime-cell.on {
+  background: var(--green);
+}
+
+.uptime-pct {
+  padding: 8px 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: right;
+}
+
+.empty {
+  padding: 30px 14px;
+  color: var(--faint);
+  font-family: var(--mono);
+  text-align: center;
+}
+
+.error {
+  color: var(--red);
+}
+
+@media (max-width: 1100px) {
+  html, body { height: auto; overflow: auto; }
+  .app { height: auto; min-height: 100vh; display: flex; flex-direction: column; }
+  .topbar { grid-template-columns: 1fr; }
+  .status-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layout { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .content { overflow: visible; height: auto; padding-bottom: 40px; }
+  .view.active { height: auto; }
+  .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .source-box { display: none; }
+  .overview-grid, .two-col, .three-col, .setup-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #map { min-height: 360px; }
+}
+
+@media (max-width: 640px) {
+  .content { padding: 12px; padding-bottom: 40px; }
+  .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav button { height: 34px; font-size: 12px; padding: 0 8px; }
+  .kpi-grid, .status-strip { grid-template-columns: 1fr; }
+  .setup-form, .stage-row { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr 80px; }
+  .bar-track { grid-column: 1 / -1; grid-row: 2; }
+  .brand { min-width: 0; }
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .brand-name { font-size: 14px; }
+  .feed-list, .messages-list { max-height: none; }
+  .panel-body table { font-size: 11px; }
+  .table-wrap { overflow-x: auto; }
+}
+
+#modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.55); align-items: center; justify-content: center;
+}
+#modal-overlay.open { display: flex; }
+#modal {
+  background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: 10px; padding: 24px 28px; max-width: 480px; width: 90%;
+  box-shadow: var(--shadow); position: relative;
+}
+#modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+#modal-head h2 { font-size: 15px; font-weight: 600; }
+#modal-close {
+  background: none; border: none; color: var(--text-muted);
+  font-size: 18px; cursor: pointer; padding: 0 4px; line-height: 1;
+}
+#modal-close:hover { color: var(--text); }
+.modal-step { display: flex; gap: 14px; align-items: flex-start; }
+.modal-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green-1); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.modal-step-title { font-weight: 600; margin-bottom: 6px; }
+.modal-step p { color: var(--text-muted); font-size: 12px; line-height: 1.5; margin-bottom: 6px; }
+.modal-step a { color: var(--green-1); }
+.modal-divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+.modal-code {
+  display: block; background: var(--bg-raised); border: 1px solid var(--line);
+  border-radius: 5px; padding: 8px 10px; font-family: var(--mono);
+  font-size: 11px; white-space: pre; margin-top: 6px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="archived" role="status">
+    <strong>Project archived</strong>
+    <span>Logos Live stopped on 27 December 2026. This page is a static copy of its last data, from 27 December 2026, 09:00 UTC. Nothing here updates.</span>
+    <a href="https://github.com/xAlisher/logos-live" target="_blank" rel="noopener">Source code</a>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24.1439 33.9999C22.9533 33.9999 21.9289 33.7198 21.0705 33.1593C20.2122 32.5991 19.5615 31.7165 19.1185 30.512C18.8416 29.6993 18.6478 28.705 18.537 27.5284C18.4263 26.3516 18.3571 25.1189 18.3294 23.8302C18.3017 22.5135 18.274 21.2387 18.2463 20.006C18.2463 19.6698 18.1633 19.5018 17.9971 19.5018C17.8587 19.5018 17.7202 19.6138 17.5818 19.8379C17.0557 20.8185 16.4327 21.9391 15.7128 23.1998C15.0206 24.4605 14.3284 25.7212 13.6362 26.9819C12.944 28.2426 12.321 29.3773 11.7673 30.3859C11.2412 31.3663 10.8674 32.0808 10.6459 32.5292C10.369 33.1453 9.92599 33.5375 9.31685 33.7058C8.7354 33.9018 8.00167 33.944 7.11564 33.8319C6.22961 33.7198 5.60663 33.3695 5.24668 32.7813C4.85904 32.1649 4.92826 31.5206 5.45434 30.848C5.81429 30.3999 6.32652 29.7276 6.99104 28.8311C7.65556 27.9066 8.40314 26.8699 9.23379 25.7212C10.0644 24.5446 10.9089 23.3399 11.7673 22.1072C12.6533 20.8465 13.484 19.6418 14.2592 18.4932C15.0345 17.3165 15.6852 16.294 16.2112 15.4255C16.765 14.529 17.1249 13.8706 17.2911 13.4504C17.4572 13.0582 17.6372 12.6239 17.831 12.1476C18.0248 11.6714 18.1217 11.1811 18.1217 10.6768C18.1217 8.82778 17.9417 7.441 17.5818 6.51649C17.2495 5.56396 16.7927 4.93358 16.2112 4.62541C15.6575 4.28923 15.0483 4.12114 14.3838 4.12114C13.8854 4.12114 13.3455 4.2192 12.764 4.4153C12.2103 4.61141 11.8503 4.79353 11.6842 4.96162C11.3796 5.26979 11.0889 5.32582 10.812 5.12971C10.5351 4.93358 10.4521 4.61141 10.5628 4.16315C10.8674 3.12659 11.4212 2.20207 12.2241 1.38961C13.0271 0.54914 14.1485 0.128906 15.5883 0.128906C17.1111 0.128906 18.3155 0.563151 19.2016 1.43164C20.0876 2.30012 20.7244 3.68689 21.1121 5.59197C21.4997 7.49702 21.6935 10.0184 21.6935 13.1562C21.6935 16.8543 21.7489 19.8099 21.8597 22.0232C21.9704 24.2364 22.1504 25.9033 22.3996 27.0241C22.6488 28.1165 22.9949 28.845 23.4379 29.2093C23.9086 29.5733 24.49 29.7555 25.1822 29.7555C25.8467 29.7555 26.4697 29.6155 27.0512 29.3354C27.6603 29.055 28.1864 28.691 28.6294 28.2426C28.8233 28.0184 29.0448 27.9346 29.2939 27.9905C29.5431 28.0466 29.737 28.2007 29.8754 28.4528C30.0415 28.677 30.0415 28.9711 29.8754 29.3354C29.294 30.6241 28.5187 31.7305 27.5496 32.6553C26.6082 33.5518 25.473 33.9999 24.1439 33.9999Z" fill="currentColor"/></svg></div>
+      <div class="brand-title">
+        <h1>Logos Live</h1>
+        <span>network intelligence</span>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <div class="metric"><span class="metric-label">Mode</span><span class="metric-value" id="m-mode">-</span></div>
+      <div class="metric"><span class="metric-label">Slot</span><span class="metric-value" id="m-slot">-</span></div>
+      <div class="metric"><span class="metric-label">Height</span><span class="metric-value" id="m-height">-</span></div>
+      <div class="metric"><span class="metric-label">LIB Slot <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Last Irreversible Block — slot permanently finalized by consensus. Cannot be reorganized.">ⓘ</a></span><span class="metric-value" id="m-lib">-</span></div>
+      <div class="metric"><span class="metric-label">Peers <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Direct peers connected to this node, reported by /network/info. Not total network size.">ⓘ</a></span><span class="metric-value" id="m-peers">-</span></div>
+      <div class="metric"><span class="metric-label">Connections <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Active libp2p connections / pending dials, per /network/info.">ⓘ</a></span><span class="metric-value" id="m-connections">-</span></div>
+      <div class="metric"><span class="metric-label">Heard <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="IPs seen in swarm logs but unreachable by the Kademlia crawler (NAT-hidden). Not counted in Seen (7d) — those track peer IDs from all log lines; these are new IPs only discoverable via connection attempt patterns.">ⓘ</a></span><span class="metric-value" id="m-heard">-</span></div>
+    </div>
+
+    <div class="actions">
+      <span class="updated" id="updated">Loading</span>
+      <button id="theme-btn" class="btn" onclick="cycleTheme()" title="Toggle theme"></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="nav-kicker">Views</div>
+        <nav class="nav" id="nav">
+          <button class="active" type="button" data-view="overview">Overview</button>
+          <button type="button" data-view="pulse">Pulse</button>
+          <button type="button" data-view="peers">Peers</button>
+          <button type="button" data-view="decentralization">Decentralization</button>
+          <button type="button" data-view="blocks">Blocks</button>
+          <button type="button" data-view="stake">Stake</button>
+        </nav>
+      </div>
+      <div class="source-box">
+        <div class="source-title">Peer source</div>
+        <div class="source-value" id="peer-source">-</div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid" id="kpis"></div>
+        <div class="grid overview-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Network Map</h2>
+              <div class="map-controls">
+                <span class="panel-sub" id="map-sub">-</span>
+                <label class="map-toggle"><input id="toggle-nodes" type="checkbox" checked> Nodes</label>
+                <label class="map-toggle"><input id="toggle-circles" type="checkbox" checked> Circles</label>
+                <label class="map-toggle"><input id="toggle-heard" type="checkbox" checked> Heard</label>
+              </div>
+            </div>
+            <div class="map-shell" id="map-shell">
+              <div id="map"></div>
+            </div>
+          </section>
+          <div class="grid">
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Top Countries</h2><span class="panel-sub">by mapped nodes</span></div>
+              <div class="panel-body"><div class="bar-list" id="top-countries"></div></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Infrastructure Mix</h2><span class="panel-sub">best effort</span></div>
+              <div class="panel-body"><div class="bar-list" id="infra-mix"></div></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Zone Messages</h2><span class="panel-sub" id="msg-sub">latest</span></div>
+              <div class="panel-body"><div class="messages-list" id="zone-messages"></div></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-pulse">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Dev Activity</h2><span class="panel-sub" id="pulse-gh-sub">GitHub</span></div>
+            <div class="panel-body"><div class="feed-list" id="pulse-github"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Community</h2><span class="panel-sub">forum.logos.co</span></div>
+            <div class="panel-body"><div class="feed-list" id="pulse-discourse"></div></div>
+          </section>
+        </div>
+        <div class="two-col" style="margin-top:14px;">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Zone Messages</h2><span class="panel-sub" id="pulse-zone-sub">on-chain</span></div>
+            <div class="panel-body"><div class="feed-list" id="pulse-zone"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Stake Streams</h2><span class="panel-sub" id="pulse-stake-sub">current snapshot</span></div>
+            <div class="panel-body"><div class="feed-list" id="pulse-stake"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-peers">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Peer Inventory</h2>
+            <span class="panel-sub" id="peer-count">-</span>
+          </div>
+          <div class="panel-body">
+            <div class="table-tools">
+              <input class="search" id="peer-search" placeholder="Filter by peer, IP, country, ASN, ISP, environment" oninput="renderPeers()">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Peer</th>
+                    <th>IP</th>
+                    <th>Location</th>
+                    <th>Environment</th>
+                    <th>ASN / Org</th>
+                    <th>First / Last Seen</th>
+                  </tr>
+                </thead>
+                <tbody id="peer-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-decentralization">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Country Concentration</h2><span class="panel-sub" id="country-share">-</span></div>
+            <div class="panel-body"><div class="bar-list" id="country-detail"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">ASN Concentration</h2><span class="panel-sub" id="asn-share">-</span></div>
+            <div class="panel-body"><div class="bar-list" id="asn-detail"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">City Clusters</h2><span class="panel-sub">top locations</span></div>
+            <div class="panel-body"><div class="bar-list" id="city-detail"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-blocks">
+        <div class="kpi-grid" id="block-kpis"></div>
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Recent Leaders</h2><span class="panel-sub" id="leader-share">-</span></div>
+            <div class="panel-body"><div class="bar-list" id="leader-list"></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Recent Blocks</h2><span class="panel-sub">local node sample</span></div>
+            <div class="panel-body table-wrap">
+              <table>
+                <thead><tr><th>Slot</th><th>Leader</th><th>Txs</th><th>Ops</th><th>Root</th></tr></thead>
+                <tbody id="block-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-stake">
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Stake Snapshot</h2><span class="panel-sub">cumulative · testnet</span></div>
+            <div class="panel-body" id="stake-summary"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Stake Leaders</h2><span class="panel-sub">published snapshot</span></div>
+            <div class="panel-body"><div class="bar-list" id="stake-leaders"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-setup">
+        <div class="setup-grid">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Node Setup</h2><span class="panel-sub">agent-ready</span></div>
+            <div class="panel-body">
+              <div class="setup-list" id="setup-checklist"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Verify Peer</h2><span class="panel-sub">map visibility</span></div>
+            <div class="panel-body">
+              <div class="setup-form">
+                <input class="search" id="verify-peer-id" placeholder="Peer ID, e.g. 12D3KooW..." />
+                <button class="btn" type="button" id="verify-peer-button">Verify</button>
+              </div>
+              <div style="height:12px"></div>
+              <div id="verify-result" class="stage-list">
+                <div class="empty">Enter a peer id to check local API health, connectivity, crawler visibility, map placement, and telemetry.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="panel" style="margin-top:14px;">
+          <div class="panel-head"><h2 class="panel-title">Agent Contract</h2><span class="panel-sub">copyable endpoints</span></div>
+          <div class="panel-body">
+<pre class="code-block" id="setup-agent-contract"></pre>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+let tileLayer = null;
+const TILE_DARK  = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_LIGHT = TILE_DARK;
+
+const SVG_SUN  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+const SVG_MOON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const SVG_COPY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+
+function cpBtn(text) {
+  return `<button class="copy-btn" data-copy="${esc(text)}" onclick="copyText(this)" title="Copy to clipboard">${SVG_COPY}</button>`;
+}
+function copyText(btn) {
+  const text = btn.dataset.copy;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    setTimeout(() => btn.classList.remove('copied'), 1500);
+  }).catch(() => {
+    /* fallback for non-secure contexts */
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.classList.add('copied');
+    setTimeout(() => btn.classList.remove('copied'), 1500);
+  });
+}
+
+function isDaytime() { const h = new Date().getHours(); return h >= 7 && h < 20; }
+
+let currentTheme = (() => {
+  const saved = localStorage.getItem('logos-live-theme');
+  return saved || (isDaytime() ? 'light' : 'dark');
+})();
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('theme-btn');
+  if (btn) btn.innerHTML = theme === 'dark' ? SVG_SUN : SVG_MOON;
+  localStorage.setItem('logos-live-theme', theme);
+  if (tileLayer) tileLayer.setUrl(theme === 'dark' ? TILE_DARK : TILE_LIGHT);
+  if (typeof renderMap === 'function' && state?.nodes) renderMap(state.nodes);
+}
+function cycleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+document.documentElement.setAttribute('data-theme', currentTheme);
+
+function openModal()  { document.getElementById('modal-overlay').classList.add('open'); }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+
+function computeSummary(nodes) {
+  const online = nodes.filter(n => n.online);
+  const countryCount = {};
+  const cityCount = {};
+  const asnCount = {};
+  const infraCount = { hosting: 0, residential: 0, unknown: 0 };
+
+  for (const n of nodes) {
+    if (n.country) countryCount[n.country] = (countryCount[n.country] || 0) + 1;
+    if (n.city) cityCount[n.city] = (cityCount[n.city] || 0) + 1;
+    if (n.asn) asnCount[n.asn] = (asnCount[n.asn] || 0) + 1;
+    const org = (n.org || n.isp || '').toLowerCase();
+    if (/amazon|google|microsoft|hetzner|ovh|digitalocean|linode|vultr|cloudflare|contabo|leaseweb/.test(org)) infraCount.hosting++;
+    else if (n.asn && /residential|comcast|at&t|verizon|charter|cox|telecom|telefonica|deutsche|bt |orange/.test(org.toLowerCase())) infraCount.residential++;
+    else infraCount.unknown++;
+  }
+
+  const total = nodes.length;
+  const topCountries = Object.entries(countryCount).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({country:k,count:v,pct:total?v/total*100:0}));
+  const topCities = Object.entries(cityCount).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({city:k,count:v,pct:total?v/total*100:0}));
+  const topAsns = Object.entries(asnCount).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({asn:k,count:v,pct:total?v/total*100:0}));
+  const topCountryShare = nodes.length ? (topCountries[0]?.count || 0) / nodes.length * 100 : 0;
+  const topAsnShare = nodes.length ? (topAsns[0]?.count || 0) / nodes.length * 100 : 0;
+
+  return {
+    nodes: { total: nodes.length, online: online.length, countries: Object.keys(countryCount).length, asns: Object.keys(asnCount).length, online_pct: nodes.length ? online.length / nodes.length * 100 : 0 },
+    health: { reported_peers: state?.network?.n_peers ?? null, connections: state?.network?.n_connections ?? null },
+    geography: { top_countries: topCountries, top_cities: topCities, top_country_share_pct: topCountryShare },
+    infrastructure: { top_asns: topAsns, top_asn_share_pct: topAsnShare, mix: infraCount }
+  };
+}
+
+let state = null;
+let map = null;
+let markers = [];
+let eventMarkers = [];
+let heardMarkers = [];
+let liveBubbleEls = [];
+
+const $ = id => document.getElementById(id);
+const fmt = value => value == null || value === '' ? '-' : Number(value).toLocaleString();
+const pct = value => `${Number(value || 0).toFixed(2)}%`;
+const short = (value, a = 10, b = 8) => {
+  if (!value) return '-';
+  const s = String(value);
+  return s.length > a + b + 3 ? `${s.slice(0, a)}...${s.slice(-b)}` : s;
+};
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[ch]));
+const slotToMs = slot => state.genesis_ts && slot ? (state.genesis_ts + slot) * 1000 : null;
+const since = ts => {
+  if (!ts) return '-';
+  const d = new Date(ts > 10_000_000_000 ? ts : ts * 1000);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
+const fmtTs = ts => {
+  if (!ts) return '-';
+  return new Date(ts * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+};
+
+function envClass(value) {
+  return String(value || 'Unknown').toLowerCase();
+}
+
+function barRows(items, key, color = '') {
+  if (!items || !items.length) return '<div class="empty">No data</div>';
+  return items.map(item => `
+    <div class="bar-row">
+      <div class="bar-label" title="${esc(item[key])}">${esc(item[key])}</div>
+      <div class="bar-track"><div class="bar-fill ${color}" style="width:${Math.max(2, item.pct || 0)}%"></div></div>
+      <div class="bar-value">${fmt(item.count)} ${pct(item.pct)}</div>
+    </div>
+  `).join('');
+}
+
+async function fetchData() {
+  const urls = ['./network.json'];
+  let lastError = null;
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      const data = await response.json();
+      data.loaded_from = url;
+      return data;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error('No network data');
+}
+
+async function refresh() {
+  $('updated').textContent = 'Loading';
+  try {
+    state = await fetchData();
+    if (!state.summary && state.nodes) state.summary = computeSummary(state.nodes);
+    render();
+    $('updated').textContent = `Data from ${since(state.updated)}`;
+  } catch (error) {
+    $('updated').innerHTML = `<span class="error">${esc(error.message)}</span>`;
+  }
+}
+
+function render() {
+  const chain = state.chain || {};
+  const network = state.network || {};
+  const summary = state.summary || {};
+  const nodes = state.nodes || [];
+  const nodeSummary = summary.nodes || {};
+  const health = summary.health || {};
+
+  $('m-mode').innerHTML = `<span class="mode-pill offline">Archived</span>`;
+  $('m-slot').textContent = fmt(chain.slot);
+  $('m-height').textContent = fmt(chain.height);
+  $('m-lib').textContent = fmt(chain.lib_slot);
+  $('m-peers').textContent = fmt(network.n_peers);
+  $('m-connections').textContent = `${fmt(network.n_connections)} / ${fmt(network.n_pending_connections)} pending`;
+  $('m-heard').textContent = fmt(state.heard_count ?? 0);
+
+  $('peer-source').textContent = state.peer_data_source === 'published-fallback'
+    ? `published fallback (${fmt(state.peer_snapshot?.nodes)} nodes), local API ${state.loaded_from}`
+    : `local (${state.loaded_from})`;
+
+  $('kpis').innerHTML = [
+    ['Mapped Nodes', fmt(nodeSummary.total), `${fmt(nodeSummary.online)} reachable <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Nodes the libp2p crawler successfully reached on its last sweep.">ⓘ</a> · ${fmt((state.telemetry?.summary?.tracked_peers) || 0)} seen (7d) <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Unique peer IDs seen in this node&#39;s log files over the past 7 days.">ⓘ</a>`],
+    ['Countries', fmt(nodeSummary.countries), `${pct(nodeSummary.online_pct)} online rate`],
+    ['ASNs', fmt(nodeSummary.asns), `${pct(summary.infrastructure?.top_asn_share_pct)} largest ASN share <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Share of mapped nodes on one autonomous system. Lower = more decentralized.">ⓘ</a>`],
+    ['Connected Peers <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Peers currently connected to this node per /network/info. Updated each publish run.">ⓘ</a>', fmt(health.reported_peers), `${fmt(health.connections)} active connections`],
+  ].map(([label, value, note]) => `
+    <div class="kpi"><span class="kpi-label">${label}</span><span class="kpi-value">${value}</span><span class="kpi-note">${note}</span></div>
+  `).join('');
+
+  $('map-sub').textContent = `${fmt(nodes.length)} mapped · ${fmt((state.telemetry?.summary?.tracked_peers) || 0)} seen (7d)`;
+  $('top-countries').innerHTML = barRows(summary.geography?.top_countries, 'country');
+  renderInfraMix(summary.infrastructure?.mix || {});
+  renderMap(nodes);
+  renderHeardMarkers();
+  renderMessages();
+  renderPeers();
+  renderDecentralization();
+  renderPulse();
+  renderBlocks();
+  renderStake();
+}
+
+function renderHeardMarkers() {
+  if (!map) return;
+  heardMarkers.forEach(m => m.remove());
+  heardMarkers = [];
+  if (!$('toggle-heard')?.checked) return;
+  for (const entry of (state?.heard_nodes || [])) {
+    if (entry.lat == null || entry.lon == null) continue;
+    const m = L.circleMarker([entry.lat, entry.lon], {
+      radius: 5,
+      color: '#6ea4bf',
+      fillColor: '#6ea4bf',
+      fillOpacity: 0.3,
+      opacity: 0.5,
+      weight: 1,
+    });
+    m.bindPopup(`<b>Heard (log)</b><br>${esc(entry.ip)}<br>${entry.city ? esc(entry.city) + ', ' : ''}${esc(entry.country)}<br>${entry.peer_ids.length} peer ID(s)`);
+    m.addTo(map);
+    heardMarkers.push(m);
+  }
+}
+
+function renderInfraMix(mix) {
+  const total = Object.values(mix).reduce((a, b) => a + b, 0);
+  const rows = Object.entries(mix).map(([environment, count]) => ({
+    environment,
+    count,
+    pct: total ? (count / total) * 100 : 0,
+  })).sort((a, b) => b.count - a.count);
+  $('infra-mix').innerHTML = barRows(rows, 'environment', 'blue');
+}
+
+function renderMessages() {
+  const messages = state.zone_messages || [];
+  const shown = Math.min(20, messages.length);
+  $('msg-sub').textContent = messages.length ? `${shown} of ${fmt(messages.length)}` : 'none';
+  $('zone-messages').innerHTML = messages.slice(0, 20).map(message => {
+    const slotMs = slotToMs(message.slot);
+    const when = message.slot_unknown
+      ? (message.observed_at ? since(new Date(message.observed_at).getTime()) : 'pending')
+      : (slotMs ? since(slotMs) : (message.slot ? `slot ${fmt(message.slot)}` : ''));
+    const txLink = message.tx_id
+      ? ` <a href="https://devnet.blockchain.logos.co/web/explorer/transactions/${esc(message.tx_id)}" target="_blank" rel="noopener">tx</a>`
+      : '';
+    return `
+      <div class="zone-msg">
+        <div class="zone-head">
+          <span class="zone-sender">${esc(message.sender || 'unknown')}</span>
+          <span class="zone-time">${esc(when)}${txLink}</span>
+        </div>
+        <div class="zone-text">${esc(message.text || '')}${message.live ? '<span class="zone-tag">#live</span>' : ''}</div>
+      </div>
+    `;
+  }).join('') || '<div class="empty">No messages yet</div>';
+}
+
+function placeLiveBubbles() {
+  if (!map) return;
+  liveBubbleEls.forEach(el => el.remove());
+  liveBubbleEls = [];
+  const shell = $('map-shell');
+  const seen = new Set();
+  for (const message of state.zone_messages || []) {
+    if (!message.live || message.lat == null || message.lon == null || seen.has(message.sender)) continue;
+    seen.add(message.sender);
+    const point = map.latLngToContainerPoint([message.lat, message.lon]);
+    const el = document.createElement('div');
+    el.className = 'map-bubble';
+    el.dataset.lat = String(message.lat);
+    el.dataset.lon = String(message.lon);
+    const z = map.getZoom();
+    const yOff = Math.round(Math.max(0, Math.min(1, (z - 3) / 9)) * 25);
+    el.style.left = `${point.x - 14}px`;
+    el.style.top = `${point.y - 8 - yOff}px`;
+    const border = 'var(--green-1)';
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const fill = isDark ? 'rgba(31,37,48,0.95)' : 'rgba(244,242,237,0.97)';
+    const tail = `<svg class="bubble-tail" viewBox="0 0 14 8" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 14,0 2,8" fill="${border}"/><polygon points="1,0 14,0 3,7" fill="${fill}"/></svg>`;
+    const href = message.tx_id ? `https://devnet.blockchain.logos.co/web/explorer/transactions/${message.tx_id}` : null;
+    const inner = href
+      ? `<a href="${href}" target="_blank" rel="noopener"><span class="map-bubble-sender">${esc(message.sender)}</span> ${esc((message.text || '').slice(0, 90))}</a>`
+      : `<span class="map-bubble-sender">${esc(message.sender)}</span> ${esc((message.text || '').slice(0, 90))}`;
+    el.style.transform = 'translateY(-100%)';
+    el.dataset.yoff = String(yOff);
+    el.innerHTML = `<button class="bubble-close" onclick="this.closest('.map-bubble').remove()">×</button>` + inner + tail;
+    shell.appendChild(el);
+    liveBubbleEls.push(el);
+    if (liveBubbleEls.length >= 3) break;
+  }
+}
+
+function positionLiveBubbles() {
+  if (!map) return;
+  for (const el of liveBubbleEls) {
+    const lat = Number(el.dataset.lat);
+    const lon = Number(el.dataset.lon);
+    const point = map.latLngToContainerPoint([lat, lon]);
+    const yOff2 = Math.round(Math.max(0, Math.min(1, (map.getZoom() - 3) / 9)) * 25);
+    el.style.left = `${point.x - 14}px`;
+    el.style.top = `${point.y - 8 - yOff2}px`;
+  }
+}
+
+
+function renderMap(nodes) {
+  if (!map) {
+    map = L.map('map', {
+      center: [20, 10],
+      zoom: 2,
+      minZoom: 2,
+      maxBounds: [[-85, -180], [85, 180]],
+      maxBoundsViscosity: 1,
+    });
+    tileLayer = L.tileLayer(currentTheme === 'dark' ? TILE_DARK : TILE_LIGHT, { attribution: TILE_ATTR, maxZoom: 18, noWrap: true }).addTo(map);
+  document.getElementById('theme-btn').innerHTML = currentTheme === 'dark' ? SVG_SUN : SVG_MOON;
+    map.on('move zoom', positionLiveBubbles);
+  }
+  markers.forEach(marker => marker.remove());
+  markers = [];
+  eventMarkers.forEach(marker => marker.remove());
+  eventMarkers = [];
+  heardMarkers.forEach(marker => marker.remove());
+  heardMarkers = [];
+  liveBubbleEls.forEach(el => el.remove());
+  liveBubbleEls = [];
+
+  const points = [];
+  const showNodes = $('toggle-nodes')?.checked !== false;
+  for (const node of nodes) {
+    if (node.lat == null || node.lon == null) continue;
+    const online = node.online !== false;
+    const cls = ['marker', envClass(node.environment), online ? '' : 'offline'].join(' ');
+    const icon = L.divIcon({ className: '', html: `<div class="${cls}"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] });
+    const marker = L.marker([node.lat, node.lon], { icon, opacity: online ? 1 : 0.62 });
+    marker.bindPopup(nodePopup(node, online));
+    if (showNodes) marker.addTo(map);
+    markers.push(marker);
+    points.push([node.lat, node.lon]);
+  }
+  const showCircles = $('toggle-circles')?.checked !== false;
+  for (const event of state.events || []) {
+    if (event.lat == null || event.lon == null) continue;
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="event-marker ${event.upcoming ? '' : 'past'}"></div>`,
+      iconSize: [15, 15],
+      iconAnchor: [7, 7],
+    });
+    const marker = L.marker([event.lat, event.lon], {
+      icon,
+      zIndexOffset: event.upcoming ? 500 : -50,
+      opacity: event.upcoming ? 1 : 0.72,
+    });
+    marker.bindPopup(eventPopup(event));
+    if (showCircles) marker.addTo(map);
+    eventMarkers.push(marker);
+    if (event.upcoming) points.push([event.lat, event.lon]);
+  }
+  if (points.length) {
+    map.fitBounds(L.latLngBounds(points), { padding: [34, 34], maxZoom: 5 });
+  }
+  placeLiveBubbles();
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
+function nodePopup(node, online) {
+  const loc = [node.city, node.country].filter(Boolean).join(', ') || '-';
+  return `
+    <div class="popup-status ${online ? '' : 'offline'}">• ${online ? 'Online' : 'Offline'}</div>
+    <div class="popup-peer-id"><span>${esc(short(node.peer_id, 14, 8))}</span>${node.peer_id ? cpBtn(node.peer_id) : ''}</div>
+    <div class="popup-row"><span class="popup-key">IP</span><span class="popup-val">${esc(node.ip || '-')}</span></div>
+    <div class="popup-row"><span class="popup-key">Location</span><span class="popup-val">${esc(loc)}</span></div>
+    <div class="popup-row"><span class="popup-key">ISP</span><span class="popup-val">${esc(node.isp || '-')}</span></div>
+    <div class="popup-row"><span class="popup-key">Org</span><span class="popup-val">${esc(node.org || '-')}</span></div>
+    <div class="popup-row"><span class="popup-key">ASN</span><span class="popup-val">${esc(node.asn || '-')}</span></div>
+    <div class="popup-row"><span class="popup-key">Type</span><span class="popup-val">${esc(node.environment || 'Unknown')}</span></div>
+    ${node.first_seen ? `<div class="popup-row"><span class="popup-key">First seen</span><span class="popup-val">${esc(fmtTs(node.first_seen))}</span></div>` : ''}
+    ${node.last_seen ? `<div class="popup-row"><span class="popup-key">Last seen</span><span class="popup-val">${esc(fmtTs(node.last_seen))}</span></div>` : ''}
+  `;
+}
+
+function eventPopup(event) {
+  const loc = [event.city, event.country].filter(Boolean).join(', ') || '-';
+  const date = event.start ? event.start.slice(0, 10) : '-';
+  return `
+    <div class="popup-status">• ${event.upcoming ? 'Upcoming Circle' : 'Past Circle'}</div>
+    <div class="popup-peer-id">${esc(event.name || 'Logos Circle')}</div>
+    <div class="popup-row"><span class="popup-key">Date</span><span class="popup-val">${esc(date)}</span></div>
+    <div class="popup-row"><span class="popup-key">Location</span><span class="popup-val">${esc(loc)}</span></div>
+    <div class="popup-row"><span class="popup-key">Address</span><span class="popup-val">${esc(event.address || '-')}</span></div>
+    ${event.url ? `<div class="popup-row"><span class="popup-key">Link</span><span class="popup-val"><a href="${esc(event.url)}" target="_blank" rel="noopener">Open</a></span></div>` : ''}
+  `;
+}
+
+function renderPeers() {
+  if (!state) return;
+  const query = ($('peer-search')?.value || '').toLowerCase();
+  const nodes = (state.nodes || []).filter(node => {
+    const haystack = [
+      node.peer_id, node.ip, node.country, node.city, node.asn, node.org, node.isp, node.environment,
+    ].join(' ').toLowerCase();
+    return haystack.includes(query);
+  });
+  $('peer-count').textContent = `${fmt(nodes.length)} rows`;
+  $('peer-rows').innerHTML = nodes.map(node => {
+    const online = node.online !== false;
+    const seen = `${node.last_seen ? `last ${since(node.last_seen)}` : '-'}${node.first_seen ? `<br>first ${since(node.first_seen)}` : ''}`;
+    return `
+      <tr>
+        <td><span class="pill ${online ? '' : 'offline'}" title="${online ? 'Reached on last crawler sweep' : 'Not reached on last crawler sweep'}">${online ? 'Online' : 'Offline'}</span></td>
+        <td class="mono" title="${esc(node.peer_id)}" style="white-space:nowrap">${esc(short(node.peer_id, 14, 8))}${node.peer_id ? cpBtn(node.peer_id) : ''}</td>
+        <td class="mono">${esc(node.ip || '-')}</td>
+        <td>${esc([node.city, node.country].filter(Boolean).join(', ') || '-')}</td>
+        <td><span class="pill ${envClass(node.environment)}">${esc(node.environment || 'Unknown')}</span></td>
+        <td title="${esc(node.asn || node.org || node.isp || '')}">${esc(node.asn || node.org || node.isp || '-')}</td>
+        <td class="mono">${seen}</td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7"><div class="empty">No peers match the filter</div></td></tr>';
+}
+
+function renderDecentralization() {
+  const summary = state.summary || {};
+  $('country-share').textContent = `${pct(summary.geography?.top_country_share_pct)} largest country`;
+  $('asn-share').textContent = `${pct(summary.infrastructure?.top_asn_share_pct)} largest ASN`;
+  $('country-detail').innerHTML = barRows(summary.geography?.top_countries, 'country');
+  $('asn-detail').innerHTML = barRows(summary.infrastructure?.top_asns, 'asn', 'blue');
+  $('city-detail').innerHTML = barRows(summary.geography?.top_cities, 'city', 'gold');
+}
+
+function renderBlocks() {
+  const blocks = state.recent_blocks || {};
+  const window = blocks.window || {};
+  const diversity = blocks.leader_diversity || {};
+  $('block-kpis').innerHTML = [
+    ['Recent Blocks <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Last N blocks fetched from this node&#39;s chain API.">ⓘ</a>', fmt(window.blocks), `slots ${fmt(window.slot_min)} to ${fmt(window.slot_max)}`],
+    ['Unique Leaders', fmt(diversity.unique_leaders), `${pct(diversity.top_leader_share_pct)} top share`],
+    ['Transactions', fmt(window.transactions), `${fmt(window.operations)} operations`],
+    ['Empty / Missed <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Empty: blocks with no transactions. Missed: slots where no block was observed by this node.">ⓘ</a>', `${fmt(window.empty_blocks)} / ${fmt(window.missed_or_unseen_slots)}`, `${fmt(window.slot_span)} slot span`],
+  ].map(([label, value, note]) => `
+    <div class="kpi"><span class="kpi-label">${label}</span><span class="kpi-value">${value}</span><span class="kpi-note">${note}</span></div>
+  `).join('');
+  $('leader-share').textContent = `${pct(diversity.top_leader_share_pct)} top leader share`;
+  $('leader-list').innerHTML = barRows(blocks.top_leaders || [], 'leader_key', 'purple');
+  $('block-rows').innerHTML = (blocks.recent || []).map(block => `
+    <tr>
+      <td class="mono">${fmt(block.slot)}</td>
+      <td class="mono" title="${esc(block.leader_key)}">${esc(short(block.leader_key, 14, 8))}</td>
+      <td>${fmt(block.transactions)}</td>
+      <td>${fmt(block.operations)}</td>
+      <td class="mono" title="${esc(block.block_root)}">${esc(short(block.block_root, 12, 8))}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5"><div class="empty">No block sample available</div></td></tr>';
+}
+
+function chartSvg(points, valueKey, color, fill, formatValue = value => fmt(value)) {
+  if (!points || points.length < 2) return '<div class="empty">No telemetry available</div>';
+  const width = 1000;
+  const height = 260;
+  const pad = { top: 18, right: 22, bottom: 34, left: 58 };
+  const values = points.map(point => Number(point[valueKey] || 0));
+  const max = Math.max(...values, 1);
+  const minTs = Math.min(...points.map(point => Number(point.ts)));
+  const maxTs = Math.max(...points.map(point => Number(point.ts)));
+  const span = Math.max(maxTs - minTs, 1);
+  const x = ts => pad.left + ((Number(ts) - minTs) / span) * (width - pad.left - pad.right);
+  const y = value => height - pad.bottom - (Number(value || 0) / max) * (height - pad.top - pad.bottom);
+  const line = points.map(point => `${x(point.ts).toFixed(1)},${y(point[valueKey]).toFixed(1)}`).join(' ');
+  const area = `${pad.left},${height - pad.bottom} ${line} ${width - pad.right},${height - pad.bottom}`;
+  const grid = [0, 0.25, 0.5, 0.75, 1].map(t => {
+    const gy = pad.top + t * (height - pad.top - pad.bottom);
+    const label = formatValue(max * (1 - t));
+    return `<line x1="${pad.left}" y1="${gy}" x2="${width - pad.right}" y2="${gy}" stroke="rgba(239,242,234,0.08)"/><text x="8" y="${gy + 4}" class="axis-label">${esc(label)}</text>`;
+  }).join('');
+  const startLabel = new Date(minTs * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const endLabel = new Date(maxTs * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return `
+    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img">
+      ${grid}
+      <polygon points="${area}" fill="${fill}"></polygon>
+      <polyline points="${line}" fill="none" stroke="${color}" stroke-width="3" vector-effect="non-scaling-stroke"></polyline>
+      <text x="${pad.left}" y="${height - 10}" class="axis-label">${esc(startLabel)}</text>
+      <text x="${width - pad.right - 80}" y="${height - 10}" class="axis-label">${esc(endLabel)}</text>
+    </svg>
+  `;
+}
+
+function renderTelemetry() {
+  const telemetry = state.telemetry || {};
+  const summary = telemetry.summary || {};
+  $('telemetry-kpis').innerHTML = [
+    ['Active (last hr) <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Unique peer IDs seen in the most recent 1-hour log bucket.">ⓘ</a>', fmt(summary.active_latest), `peak ${fmt(summary.active_peak)} peers / hour`],
+    ['Seen (7d) <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="Unique peer IDs seen in this node&#39;s log files over the past 7 days.">ⓘ</a>', fmt(summary.tracked_peers), `${fmt((state.summary?.nodes?.total) || 0)} geo-mapped · ${fmt(telemetry.window_hours || 0)}h window`],
+    ['Heard via Logs <a class="info-icon" href="https://github.com/xAlisher/logos-live/blob/main/publish.py" target="_blank" rel="noopener" data-tip="IPs seen in swarm logs but unreachable by the Kademlia crawler (NAT-hidden). Not included in Seen (7d) — those count peer IDs; these count new IPs only discoverable via connection attempt patterns.">ⓘ</a>', fmt(state.heard_count ?? 0), 'public IPs seen in node logs not in crawler DB'],
+    ['Stake Estimate', summary.latest_total_stake == null ? '-' : fmt(summary.latest_total_stake), `${fmt(summary.stake_points || 0)} hourly points`],
+    ['Telemetry Source', esc(telemetry.source || 'unknown'), 'logs, telemetry file, or crawler state'],
+  ].map(([label, value, note]) => `
+    <div class="kpi"><span class="kpi-label">${label}</span><span class="kpi-value">${value}</span><span class="kpi-note">${note}</span></div>
+  `).join('');
+  const warnings = telemetry.warnings || [];
+  $('telemetry-warnings').innerHTML = warnings.length
+    ? warnings.map(warning => `<div class="warning-banner">${esc(warning)}</div>`).join('')
+    : '';
+  $('telemetry-source').textContent = telemetry.source || 'unknown';
+  $('active-peers-chart').innerHTML = chartSvg(
+    telemetry.active_peers_hourly || [],
+    'count',
+    '#ff9f1a',
+    'rgba(255,159,26,0.16)',
+  );
+  $('stake-telemetry-chart').innerHTML = chartSvg(
+    telemetry.stake_estimate_hourly || [],
+    'value',
+    '#65bd68',
+    'rgba(101,189,104,0.15)',
+    value => value >= 1_000_000 ? `${(value / 1_000_000).toFixed(1)}M` : `${Math.round(value / 1000)}K`,
+  );
+  const annotations = telemetry.annotations || [];
+  $('stake-telemetry-note').textContent = annotations.length
+    ? annotations.map(annotation => annotation.label).join(' · ')
+    : 'Stake telemetry appears when logs or telemetry.json provide stake events.';
+  renderUptimeGrid(telemetry);
+}
+
+function renderUptimeGrid(telemetry) {
+  const peers = (telemetry.peer_uptime || []).slice(0, 80);
+  const hours = (telemetry.active_peers_hourly || []).map(point => point.ts).slice(-168);
+  $('uptime-sub').textContent = peers.length ? `${fmt(peers.length)} peers · last ${fmt(hours.length)}h shown` : 'no data';
+  if (!peers.length || !hours.length) {
+    $('uptime-grid').innerHTML = '<div class="empty">No uptime telemetry available</div>';
+    return;
+  }
+  const hasHours = peers.some(peer => peer.hours && peer.hours.length > 0);
+  $('uptime-grid').innerHTML = peers.map(peer => {
+    if (!hasHours) {
+      return `
+        <div class="uptime-row">
+          <div class="uptime-peer" title="${esc(peer.peer_id)}" style="display:flex;align-items:center;gap:4px"><span>${esc(short(peer.peer_id, 16, 8))}</span>${peer.peer_id ? cpBtn(peer.peer_id) : ''}</div>
+          <div class="uptime-pct">${pct(peer.uptime_pct)}</div>
+        </div>
+      `;
+    }
+    const active = new Set((peer.hours || []).map(Number));
+    const cells = hours.map(hour => `<span class="uptime-cell ${active.has(hour) ? 'on' : ''}" title="${esc(new Date(hour * 1000).toISOString())}"></span>`).join('');
+    return `
+      <div class="uptime-row">
+        <div class="uptime-peer" title="${esc(peer.peer_id)}">${esc(short(peer.peer_id, 16, 8))}</div>
+        <div class="uptime-cells">${cells}</div>
+        <div class="uptime-pct">${pct(peer.uptime_pct)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderPulse() {
+  // GitHub dev activity
+  const ghEvents = state.github || [];
+  $('pulse-gh-sub').textContent = ghEvents.length ? `${ghEvents.length} recent events` : 'GitHub';
+  $('pulse-github').innerHTML = ghEvents.length ? ghEvents.map(ev => `
+    <div class="feed-item">
+      <a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.title)}</a>
+      <div class="feed-meta">
+        <span class="feed-type ${esc(ev.cls || '')}">${esc(ev.type || 'event')}</span>
+        <span>${esc(ev.repo || '')}</span>
+        <span style="margin-left:auto">${ev.timestamp ? since(new Date(ev.timestamp).getTime() / 1000) : ''}</span>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">No GitHub events available</div>';
+
+  // Discourse community
+  const topics = state.discourse || [];
+  $('pulse-discourse').innerHTML = topics.length ? topics.map(t => `
+    <div class="feed-item">
+      <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>
+      <div class="feed-meta">
+        <span class="feed-type">${esc(t.category || 'topic')}</span>
+        <span>${t.replies != null ? t.replies + ' replies' : ''}</span>
+        <span style="margin-left:auto">${t.timestamp ? since(new Date(t.timestamp).getTime() / 1000) : ''}</span>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">No forum topics available</div>';
+
+  // Zone messages
+  const zm = state.zone_messages;
+  const allMsgs = Array.isArray(zm) ? zm : (zm?.messages || []);
+  const liveMsgs = allMsgs.filter(m => m.live);
+  const zoneMsgs = liveMsgs.length ? liveMsgs : allMsgs.slice(0, 20);
+  $('pulse-zone-sub').textContent = allMsgs.length
+    ? `${liveMsgs.length} #live · ${allMsgs.length} total`
+    : 'on-chain';
+  $('pulse-zone').innerHTML = zoneMsgs.length ? zoneMsgs.map(m => `
+    <div class="feed-item">
+      <div class="feed-meta">
+        <span class="zone-sender">${esc(m.sender || '?')}</span>
+        <span class="feed-type">${m.live ? '#live' : 'zone'}</span>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:10px">slot ${fmt(m.slot)}</span>
+      </div>
+      <div class="zone-text">${esc(m.text || '')}</div>
+    </div>
+  `).join('') : '<div class="empty">No zone messages found</div>';
+
+  // Stake streams
+  const stake = state.stake || {};
+  const leaders = (stake.top_leaders || []).slice(0, 20);
+  const total = (stake.total_leader_blocks || 0);
+  $('pulse-stake-sub').textContent = stake.unique_leaders
+    ? `${fmt(stake.unique_leaders)} leaders · ${fmt(stake.total_distributed)} distributed`
+    : 'current snapshot';
+  $('pulse-stake').innerHTML = leaders.length ? leaders.map((item, i) => {
+    const pk = item.pk || item.leader_key || '?';
+    const blocks = item.blocks || 0;
+    const p = total ? Math.round(blocks / total * 100) : (item.pct || 0);
+    const tier = i < 3 ? 'stake-top' : 'stake-mid';
+    return `
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type ${tier}">#${i + 1}</span>
+          <span class="mono" style="font-size:11px">${esc(pk.slice(0, 20))}…</span>
+          <span style="margin-left:auto">${fmt(blocks)} blocks · ${p}%</span>
+        </div>
+      </div>
+    `;
+  }).join('') : '<div class="empty">No stake data available</div>';
+}
+
+function renderStake() {
+  const stake = state.stake || {};
+  if (!Object.keys(stake).length) {
+    $('stake-summary').innerHTML = '<div class="empty">Stake data is not present in this live server payload yet</div>';
+    $('stake-leaders').innerHTML = '<div class="empty">No stake leader data</div>';
+    return;
+  }
+  $('stake-summary').innerHTML = `
+    <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0">
+      <div class="kpi"><span class="kpi-label">Recipients</span><span class="kpi-value">${fmt(stake.recipients)}</span></div>
+      <div class="kpi"><span class="kpi-label">Distributed</span><span class="kpi-value">${fmt(stake.total_distributed)}</span></div>
+      <div class="kpi"><span class="kpi-label">Leaders</span><span class="kpi-value">${fmt(stake.unique_leaders)}</span></div>
+      <div class="kpi"><span class="kpi-label">Leader blocks</span><span class="kpi-value">${fmt(stake.total_leader_blocks)}</span></div>
+    </div>
+  `;
+  const leaders = (stake.top_leaders || []).map(item => ({
+    leader: item.pk || item.leader_key,
+    count: item.blocks,
+    pct: item.pct,
+  }));
+  $('stake-leaders').innerHTML = barRows(leaders, 'leader', 'gold');
+}
+
+function renderSetup() {
+  const origin = window.location.origin;
+  const peerIdInput = $('verify-peer-id');
+  if (peerIdInput && !peerIdInput.value && state.network?.peer_id) {
+    peerIdInput.value = state.network.peer_id;
+  }
+  const contract = {
+    manifest: `${origin}/api/agent/manifest`,
+    setup_skill: `${origin}/agents/logos-node-setup-skill.md`,
+    bootstrap_peers: `${origin}/api/agent/bootstrap-peers`,
+    verify_node: `${origin}/api/agent/verify-node/{peer_id}`,
+    node_visibility: `${origin}/api/agent/node-visibility/{peer_id}`,
+    crawler_status: `${origin}/api/agent/crawler/status`,
+  };
+  $('setup-agent-contract').textContent = JSON.stringify(contract, null, 2);
+  $('setup-checklist').innerHTML = [
+    ['Read the manifest', 'Fetch /api/agent/manifest for release assets, bootstrap peers, capabilities, and endpoint templates.'],
+    ['Download verified assets', 'Use the 0.2.0 node archive and 0.4.2 circuits archive matching the target architecture.'],
+    ['Initialize with bootstrap peers', 'Run init with the four current multiaddrs from /api/agent/bootstrap-peers.'],
+    ['Run and verify locally', 'Check /cryptarchia/info for mode, slot, and height, then /network/info for peer id and connections.'],
+    ['Verify visibility here', 'Paste the peer id below and use /api/agent/verify-node/{peer_id} to see crawler, map, and telemetry status.'],
+  ].map(([title, text]) => `
+    <div class="setup-item">
+      <strong>${esc(title)}</strong>
+      <span>${esc(text)}</span>
+    </div>
+  `).join('');
+}
+
+function renderVerification(result) {
+  const status = result.overall_status || 'pending';
+  const actions = result.next_actions || [];
+  $('verify-result').innerHTML = `
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px">
+      <div class="kpi"><span class="kpi-label">Overall</span><span class="kpi-value">${esc(status)}</span></div>
+      <div class="kpi"><span class="kpi-label">Local Node</span><span class="kpi-value">${result.is_local_node ? 'yes' : 'no'}</span></div>
+      <div class="kpi"><span class="kpi-label">Map Visible</span><span class="kpi-value">${result.visibility?.visible_on_map ? 'yes' : 'no'}</span></div>
+    </div>
+    ${(result.stages || []).map(stage => `
+      <div class="stage-row">
+        <span class="pill ${esc(stage.status)} stage-status">${esc(stage.status)}</span>
+        <div>
+          <strong>${esc(stage.label)}</strong>
+          <p>${esc(stage.detail)}</p>
+        </div>
+      </div>
+    `).join('')}
+    ${actions.length ? `<div class="code-block" style="margin-top:10px">${esc(actions.join('\n'))}</div>` : ''}
+  `;
+}
+
+function buildVerificationFromState(peerId) {
+  const nodes = state.nodes || [];
+  const telemetry = state.telemetry || {};
+  const uptimePeers = telemetry.peer_uptime || [];
+  const chain = state.chain || {};
+  const network = state.network || {};
+
+  const node = nodes.find(n => n.peer_id === peerId);
+  const uptimePeer = uptimePeers.find(p => (p.peer_id || '').startsWith(peerId.slice(0, 20)));
+  const isLocalNode = network.peer_id === peerId;
+
+  const crawlerObserved = !!node;
+  const mapVisible = !!(node && node.lat != null && node.lon != null);
+  const inTelemetry = !!uptimePeer;
+
+  const stages = [];
+  if (isLocalNode) {
+    const apiOk = chain.mode === 'Online';
+    const connOk = (network.n_peers || 0) >= 1;
+    stages.push({ id: 'node_api',          label: 'Node API',          status: apiOk  ? 'passed' : 'warning', detail: apiOk  ? `Mode: ${chain.mode}, slot ${chain.slot}` : 'Node offline or unreachable' });
+    stages.push({ id: 'consensus_online',  label: 'Consensus',         status: apiOk  ? 'passed' : 'warning', detail: apiOk  ? `Slot ${chain.slot}, height ${chain.height}` : 'Check local node' });
+    stages.push({ id: 'peer_connectivity', label: 'Peer Connectivity', status: connOk ? 'passed' : 'warning', detail: connOk ? `${network.n_peers} peers, ${network.n_connections} connections` : 'No peers connected' });
+  }
+  stages.push({ id: 'crawler_observed', label: 'Crawler Observed', status: crawlerObserved ? 'passed' : 'warning', detail: crawlerObserved ? `IP: ${node.ip || '-'}, ${node.online ? 'online' : 'offline'}` : 'Not yet seen by crawler (may take up to 1h)' });
+  stages.push({ id: 'map_visible',      label: 'Map Visible',      status: mapVisible    ? 'passed' : 'warning', detail: mapVisible    ? ([node.city, node.country].filter(Boolean).join(', ') || 'Located') : 'No geo data for this IP' });
+  stages.push({ id: 'telemetry',        label: 'Telemetry',        status: inTelemetry   ? 'passed' : 'warning', detail: inTelemetry   ? `${uptimePeer.uptime_pct}% uptime in log window` : 'Not seen in node logs (12h window)' });
+
+  const next_actions = [];
+  if (!crawlerObserved) next_actions.push('Not yet discovered by the crawler. Ensure your node is reachable and wait up to 1 hour.');
+  if (!mapVisible) next_actions.push('No geo location found. The crawler may not have seen your external IP yet.');
+  if (!inTelemetry) next_actions.push('Not seen in node logs. Check that your node is running and connected to peers.');
+
+  const allOk = stages.every(s => s.status === 'passed');
+  return {
+    peer_id: peerId,
+    overall_status: allOk ? 'ready' : (crawlerObserved ? 'partial' : 'not-found'),
+    is_local_node: isLocalNode,
+    stages,
+    next_actions,
+    visibility: { visible_on_map: mapVisible, observed_in_telemetry: inTelemetry, location: node ? [node.city, node.country].filter(Boolean).join(', ') : '' },
+  };
+}
+
+async function verifyPeer() {
+  const peerId = $('verify-peer-id').value.trim();
+  if (!peerId) {
+    $('verify-result').innerHTML = '<div class="empty">Enter a peer id first</div>';
+    return;
+  }
+  $('verify-result').innerHTML = '<div class="empty">Checking…</div>';
+
+  /* Try local API first (only works when served from the local server) */
+  if (state.loaded_from === '/api/network') {
+    try {
+      const response = await fetch(`/api/agent/verify-node/${encodeURIComponent(peerId)}`, { cache: 'no-store' });
+      if (response.ok) { renderVerification(await response.json()); return; }
+    } catch {}
+  }
+
+  /* Client-side check using already-loaded state */
+  renderVerification(buildVerificationFromState(peerId));
+}
+
+function renderAgent() {
+  const origin = window.location.origin;
+  const links = {
+    manifest: `${origin}/api/agent/manifest`,
+    schema: `${origin}/api/agent/schema`,
+    state: `${origin}/api/agent/state`,
+    telemetry: `${origin}/api/telemetry`,
+    bootstrap_peers: `${origin}/api/agent/bootstrap-peers`,
+    setup_skill: `${origin}/agents/logos-node-setup-skill.md`,
+    verify_node: `${origin}/api/agent/verify-node/{peer_id}`,
+    skill: `${origin}/agents/logos-network-skill.md`,
+    well_known: `${origin}/.well-known/logos-live.json`,
+  };
+  $('agent-links').textContent = JSON.stringify(links, null, 2);
+  $('agent-state').textContent = JSON.stringify({
+    chain: state.chain,
+    network: state.network,
+    summary: state.summary,
+    telemetry_summary: state.telemetry?.summary,
+    telemetry_source: state.telemetry?.source,
+    peer_data_source: state.peer_data_source,
+    peer_snapshot: state.peer_snapshot,
+  }, null, 2);
+}
+
+document.querySelectorAll('#nav button').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b === button));
+    document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === `view-${button.dataset.view}`));
+    if (button.dataset.view === 'overview' && map) setTimeout(() => map.invalidateSize(), 50);
+  });
+});
+
+$('toggle-nodes').addEventListener('change', () => {
+  markers.forEach(marker => $('toggle-nodes').checked ? marker.addTo(map) : marker.remove());
+});
+
+$('toggle-circles').addEventListener('change', () => {
+  eventMarkers.forEach(marker => $('toggle-circles').checked ? marker.addTo(map) : marker.remove());
+});
+
+$('toggle-heard').addEventListener('change', () => {
+  renderHeardMarkers();
+});
+
+refresh();
+</script>
+</body>
+</html>
